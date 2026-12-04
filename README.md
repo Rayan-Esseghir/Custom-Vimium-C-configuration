@@ -1,12 +1,13 @@
 # Vimium C Configuration
 
-A streamlined, ergonomic **Vimium C** configuration built for fast keyboard-driven browsing with zero conflicts against native Chrome (`Ctrl`) or `whkdrc` / Komorebi (`Alt`) shortcuts.
+A streamlined, ergonomic **Vimium C** configuration built for fast keyboard-driven browsing with zero conflicts against native Chrome (`Ctrl`) or `whkdrc` / Komorebi (`Alt`) shortcuts, aligned with **Neovim** muscle memory.
 
 ## Design Philosophy
 - **Zero `Ctrl` / `Alt` overrides:** Leaves all native browser (`Ctrl`) and window-manager (`Alt`) shortcuts untouched.
-- **Ergonomic split layout:** Right hand handles scrolling and tab switching on the home row; left hand handles undo, close, copy, and paste (`z x c v`).
+- **Neovim-aligned muscle memory:** Uses standard Vim directions (`h j k l`), tab switching (`H` / `L`), and core operators (`u` undo, `d` delete/close, `y` yank/copy, `p` put/paste, `v` visual mode).
+- **Accessible mode switching:** Remaps `` ` `` to `Esc` across all modes, provides `<space>i` to force Insert Mode on sites that capture `i`, and uses `<space><space>` to pass a single shortcut key through to the webpage.
 - **Home-row link hints:** `f` / `F` hints use only `asdfghjkl` so your fingers stay anchored on the home row.
-- **Selective site pass-through:** Keeps browser navigation (`h`/`l`, `x`, `o`) active on web apps like YouTube and Gmail while passing through only the single-letter shortcuts those sites use natively.
+- **Selective site pass-through:** Passes through native single-letter shortcuts on web apps (such as YouTube, Gmail, GitHub, Reddit, and X) while keeping tab navigation (`H` / `L`) and tab closing (`d`) active everywhere.
 
 ---
 
@@ -15,20 +16,20 @@ A streamlined, ergonomic **Vimium C** configuration built for fast keyboard-driv
 ### Right Hand — Home Row (Scroll & Tabs)
 | Key | Action |
 | :--- | :--- |
-| `j` / `k` | Scroll down / up (`100px` @ `120ms`) |
+| `h` / `j` / `k` / `l` | Scroll left / down / up / right |
 | `J` / `K` | Scroll half-page down / up |
-| `h` / `l` | Previous tab / Next tab |
-| `H` / `L` | History back / forward |
+| `H` / `L` | Previous tab / Next tab |
 | `gg` / `G` | Scroll to top / bottom |
 | `,` | Jump to previously visited tab |
 
-### Left Hand — `ZXCV` (Undo, Close, Copy, Paste)
+### Native Vim Actions (Undo, Close, Copy, Paste, Visual)
 | Key | Action |
 | :--- | :--- |
-| `z` | Restore closed tab |
-| `x` | Close current tab (focuses previous/near tab) |
-| `c` | Copy current URL |
-| `v` / `V` | Open copied URL in current / new tab |
+| `u` | Restore closed tab (Undo) |
+| `d` | Close current tab (focuses previous/near tab) |
+| `y` | Copy current URL (Yank) |
+| `p` / `P` | Open copied URL in current / new tab (Put) |
+| `v` | Enter visual mode |
 
 ### Single-Key First-Letter Actions
 | Key | Action |
@@ -38,42 +39,49 @@ A streamlined, ergonomic **Vimium C** configuration built for fast keyboard-driv
 | `o` / `O` | Open Vomnibar in current / new tab |
 | `t` / `T` | Create new tab / Search open tabs |
 | `b` / `B` | Search bookmarks in current / new tab |
-| `/` | Enter find mode (`n` next, `N` previous) |
+| `/` | Enter find mode (`n` next match, `N` previous match) |
 
 ### `g` Prefix Jumps
 | Key | Action |
 | :--- | :--- |
+| `gh` / `gl` | History back / forward |
 | `gi` | Focus first text input |
 | `g0` / `g$` | Go to first / last tab |
 | `gf` / `gF` | Select next frame / main frame |
 
-### `Space` Leader (Toggles & Modes)
+### `Space` Leader & Mode Controls
 | Key | Action |
 | :--- | :--- |
 | `<space>p` | Pin / unpin tab |
 | `<space>m` | Mute / unmute tab |
 | `<space>d` | Duplicate tab |
 | `<space>x` | Close other tabs |
-| `<space>v` | Enter visual mode |
 | `<space>h` | Search browsing history in new tab |
-| `<space>,` / `<space>.` | Scroll left / right |
-| `i` / `<space>i` | Enter insert mode (`Esc` to exit) |
+| `<space><space>` | Pass next keypress directly to the webpage |
+| `i` / `<space>i` | Enter insert mode |
+| `` ` `` | Exit current mode (mapped to `Esc`) |
 | `?` | Show help dialog |
 
 ---
 
 ## Custom Vomnibar Search Shortcuts
-Press `o` (or `O`), type a prefix + space + query, and hit `Enter`:
-- `g` — Google
+Press `o` (or `O`), type a prefix + space + query, and press `Enter`:
+- `g` / `go` — Google
 - `y` / `yt` — YouTube
-- `gh` — GitHub
-- `w` — Wikipedia
-- `d` — DuckDuckGo
-- `r` — Reddit
-- `gm` — Google Maps
+- `gh` / `github` — GitHub
+- `w` / `wiki` — Wikipedia
+- `d` / `ddg` — DuckDuckGo
+- `r` / `reddit` — Reddit
+- `gm` / `gmap` — Google Maps
 - `tr` — Google Translate
 - `mdn` — MDN Web Docs
-- `math` — Built-in calculator (or type math directly)
+- `v.m` / `math` — Built-in calculator (`v.mc` calculates and copies the result)
+
+---
+
+## Site Exclusion Rules
+- **Full pass-through (all keys passed to site):** Google Docs, Notion, Figma
+- **Partial pass-through (`passKeys` only):** YouTube, Gmail, GitHub, Reddit, X, ChatGPT
 
 ---
 
